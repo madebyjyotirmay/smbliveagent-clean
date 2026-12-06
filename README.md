@@ -44,7 +44,3 @@ The server is a single-owner localhost prototype. Keep it on loopback. Telegram/
 The [Planning files](planning_files/) folder groups the shared analysis server, Python tests, and inherited Cloud Run/Telegram code and documents. The current Live app remains in `live_agent/`.
 
 Run Python checks with `python -m unittest discover -s planning_files -v`. Container builds use `docker build -f planning_files/Dockerfile .`.
-
-## Lineage
-
-Fresh repository containing the current SMB Live Agent files, derived from [smbliveagent](https://github.com/madebyjyotirmay/smbliveagent). Earlier Git history is intentionally excluded to keep previously removed personal and cloud identifiers out of this repository. See [provenance](docs/live-api/repository-provenance.md).
