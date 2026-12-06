@@ -1,0 +1,17 @@
+“Make this campaign more premium. No discount.”
+
+That is the kind of request I wanted a salon owner to make in Telegram.
+
+It sounds like a copy edit. But changing a campaign can also change the offer, the promise to the customer, or what the owner thinks they approved.
+
+In Salon Growth Agent, the proposed revision is shown for confirmation. The owner reviews the specific change before it is accepted.
+
+There are checks before a proposal reaches that point, too. Gemini returns a structured plan; a separate critic reviews it; Python checks evidence references, allowed offers, and message rules. There is one repair attempt for an invalid plan.
+
+Then the owner separately authorizes draft creation and final send permission. The prototype currently stops there: it has no customer messaging connector.
+
+I wanted the approval step to mean something precise. The owner needs to see the audience, offer, message, and risk attached to the decision.
+
+Otherwise, it is difficult to know what an “Approve” button is asking them to approve.
+
+Anatomy of an Agent: Agent for Humans · 5/6

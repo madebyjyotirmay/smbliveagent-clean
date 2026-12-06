@@ -1,0 +1,210 @@
+{
+  "generated_on": "2026-12-06",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 1268,
+      "sha256": "a1f2270cb5ddb69b05e8f3f9e539e86c552f0684b14bc425ef263d07c0fc9c08"
+    },
+    {
+      "path": "archive/Salon Growth Agent - Gemini Idea Submission v2.pptx",
+      "bytes": 10613305,
+      "sha256": "9fedd0f378385a90715bb6508d5e9497d4cddc61b7aa9eea0912483d97903066"
+    },
+    {
+      "path": "archive/Salon Growth Agent - Gemini Idea Submission v3.pptx",
+      "bytes": 10613257,
+      "sha256": "5e7291fc6b2e0391295e9419efcd915a3a5018603c7f5af6edbdfa2efc2823e7"
+    },
+    {
+      "path": "archive/Salon Growth Agent - Gemini Idea Submission v4.pptx",
+      "bytes": 10613322,
+      "sha256": "eac9d96e8dca57d877f2d482358987c67b8b7e33e403f684f2a3ae9c8b1607be"
+    },
+    {
+      "path": "archive/Salon Growth Agent - Gemini Idea Submission v5.pptx",
+      "bytes": 10614820,
+      "sha256": "996230f8e3a2be8ce1ef969b6f5d696e9515003269ff252a68ca3ef140b6f41c"
+    },
+    {
+      "path": "archive/Salon Growth Agent - Gemini Idea Submission.pptx",
+      "bytes": 10613068,
+      "sha256": "ad80b229848a039c050ff37b3b10e9476e56973921813002b0d7fe2ffd69143c"
+    },
+    {
+      "path": "current/Salon Growth Agent - Gemini Idea Submission Compressed.pdf",
+      "bytes": 3618243,
+      "sha256": "b8188e86711da751058055dc8e5a1abe7dc1471cbcb2b9466dd251d3f84c76fd"
+    },
+    {
+      "path": "current/Salon Growth Agent - Gemini Idea Submission.pdf",
+      "bytes": 7962795,
+      "sha256": "23e85efec604e532a807e845e476150e77f08b081e734868aaa7c01fb0a12d5d"
+    },
+    {
+      "path": "current/Salon Growth Agent - Gemini Idea Submission.pptx",
+      "bytes": 10614798,
+      "sha256": "6b494d74a856df9810949feca1b748a5fcff3ce1e2d1c3c66b91df17e3b6a09b"
+    },
+    {
+      "path": "implementation-2026-12-06/README.md",
+      "bytes": 1271,
+      "sha256": "13e6a1fbc48e985b1163a85111b76aefa53af048081ba23f190c510ef02b622d"
+    },
+    {
+      "path": "implementation-2026-12-06/SMB Live Agent - Implementation Submission.pdf",
+      "bytes": 3591658,
+      "sha256": "a14829f099b7c62de78275749690f1992d9b76d085345a7924f58d2e1fdbd069"
+    },
+    {
+      "path": "implementation-2026-12-06/SMB Live Agent - Implementation Submission.pptx",
+      "bytes": 12253490,
+      "sha256": "acb38b442d0af143b18257af3844e154010e687ae870b21a689a30c6cc786e62"
+    },
+    {
+      "path": "implementation-2026-12-06/previews/slide-01.png",
+      "bytes": 992613,
+      "sha256": "8aa571d75432b33dff19447d6e4f36240e63383fcb8f22fafc135849203d2e55"
+    },
+    {
+      "path": "implementation-2026-12-06/previews/slide-02.png",
+      "bytes": 395172,
+      "sha256": "369d2bf95782e2441e54943d38b5da4d554fdbd6d554900d0ce3bb4897fb1321"
+    },
+    {
+      "path": "implementation-2026-12-06/previews/slide-03.png",
+      "bytes": 398829,
+      "sha256": "09f7800c86dd15e906269f9183963c904ee75dcd44809d0a789b34c5d623194f"
+    },
+    {
+      "path": "implementation-2026-12-06/previews/slide-04.png",
+      "bytes": 519034,
+      "sha256": "ae1264af8eeca4fe936a86952bb75d72bb83bcad7659a8fbcba73fa8133d1be4"
+    },
+    {
+      "path": "implementation-2026-12-06/previews/slide-05.png",
+      "bytes": 397510,
+      "sha256": "3dcae82cf709630d379611259185748892575f2eca73a04cd250d1aadc3b1868"
+    },
+    {
+      "path": "implementation-2026-12-06/previews/slide-06.png",
+      "bytes": 613280,
+      "sha256": "82b19855e4ff2b974144d7a6ae6b1692521ebcb151cbd9ab8f8add5d45146c71"
+    },
+    {
+      "path": "implementation-2026-12-06/previews/slide-07.png",
+      "bytes": 395081,
+      "sha256": "d5a00cfa931a1f334b1c37004619b0c51d45b17f6a3dc2baa925a3b1689467fd"
+    },
+    {
+      "path": "implementation-2026-12-06/previews/slide-08.png",
+      "bytes": 401361,
+      "sha256": "a79a5c0862b1aeb2b594c7af8aea379c03d9cfe7cedb9edd785ee249d33399df"
+    },
+    {
+      "path": "implementation-2026-12-06/previews/slide-09.png",
+      "bytes": 397855,
+      "sha256": "afbea97b40f389daccc1196f11c04b31de17041fa79b5a528bc1f2b65fc7b895"
+    },
+    {
+      "path": "implementation-2026-12-06/previews/slide-10.png",
+      "bytes": 411548,
+      "sha256": "502fa27d2fd03ff6e7de4de1e0dc34570bc2a040640d3e37025b6a37ac310e07"
+    },
+    {
+      "path": "implementation-2026-12-06/previews/slide-11.png",
+      "bytes": 678812,
+      "sha256": "733820a644ccf2d0be4218368798411d77208b14b186ba7940dd3d7effe40b63"
+    },
+    {
+      "path": "implementation-2026-12-06/previews/slide-12.png",
+      "bytes": 1645786,
+      "sha256": "389c59ff7f00af963f197c3eb2fe1c61e3b8e70f78f1c9a87e18e98cd8d4af8d"
+    },
+    {
+      "path": "implementation-2026-12-06/screenshots/campaign-approval.png",
+      "bytes": 844155,
+      "sha256": "2595443abad52c38fecdb570aaee98386edc5f74662ef340b3499956ec4db409"
+    },
+    {
+      "path": "implementation-2026-12-06/screenshots/customer-health.png",
+      "bytes": 289865,
+      "sha256": "bbf4e24f1449e2248c01f1cab436af2cc89e33e2249326ce10f407f6e7cb37f4"
+    },
+    {
+      "path": "implementation-2026-12-06/screenshots/voice-dashboard.png",
+      "bytes": 538965,
+      "sha256": "6927f07e4c53e4c5b045fcd7e5ee4d36a04faf88607fef57e682984f63db21c9"
+    },
+    {
+      "path": "previews/slide-1.png",
+      "bytes": 994562,
+      "sha256": "77128a9c975b79371fd8e44ec95dadde89eae43ff472b06176fa001135ab5f4c"
+    },
+    {
+      "path": "previews/slide-10.png",
+      "bytes": 388970,
+      "sha256": "369334eb9566808e1cc0a18d8be057ad001f3bfc21dcf774ffa1d01e1f323cc2"
+    },
+    {
+      "path": "previews/slide-11.png",
+      "bytes": 424737,
+      "sha256": "32f75ea1cc119512f93b2ea4c48e64689ef02e1a5eb680cca79b7a9dc0f6a249"
+    },
+    {
+      "path": "previews/slide-12.png",
+      "bytes": 1645786,
+      "sha256": "389c59ff7f00af963f197c3eb2fe1c61e3b8e70f78f1c9a87e18e98cd8d4af8d"
+    },
+    {
+      "path": "previews/slide-2.png",
+      "bytes": 400486,
+      "sha256": "5a8185f28f58f688510e252a54ddb11ec80b7e40e498f0ba42d6f9463c1a10d3"
+    },
+    {
+      "path": "previews/slide-3.png",
+      "bytes": 403228,
+      "sha256": "ddc5572bd5ad136f1da9293a1b80562ad03a9283d98bd8ce170e97facb5b50b7"
+    },
+    {
+      "path": "previews/slide-4.png",
+      "bytes": 397759,
+      "sha256": "a805a2237d2b79f3f3f7e6823d1c8b070135e968ebf85b0444d821cf99244c5d"
+    },
+    {
+      "path": "previews/slide-5.png",
+      "bytes": 394390,
+      "sha256": "d0f840e1d771ca3c0099326c27c097b18c6d2e55fa21ba4d5ac6a3473cde7abe"
+    },
+    {
+      "path": "previews/slide-6.png",
+      "bytes": 417130,
+      "sha256": "485d2aa27d8baa935fcc16e6f77faf019dd0ca6c89af53f74e0db00e63675355"
+    },
+    {
+      "path": "previews/slide-7.png",
+      "bytes": 398815,
+      "sha256": "c27df58e3345f684f1aa6d967d03505536e8f16fa60a06cda3c40f0a001a0e62"
+    },
+    {
+      "path": "previews/slide-8.png",
+      "bytes": 395085,
+      "sha256": "c7cdbd2aaf781a8fa770a0215af05c45074db58abf198b9408ff5b27997223c9"
+    },
+    {
+      "path": "previews/slide-9.png",
+      "bytes": 400694,
+      "sha256": "0db56212fae1e971a7736dca1511f289a5410d7df5e52d06eb6a718093a4bfe0"
+    },
+    {
+      "path": "reference/Hackathon voice agent requirements.png",
+      "bytes": 189215,
+      "sha256": "b0f9108f2c1cc48fe1571dd846e194f8021c3d44ca8eb693ee01d3b25063967e"
+    },
+    {
+      "path": "reference/Idea Submission Template.pptx",
+      "bytes": 10597341,
+      "sha256": "b587481dd01b6dfd45200f7a3e7eab3557c33e26a1862ce2dacbd08a114346f6"
+    }
+  ]
+}

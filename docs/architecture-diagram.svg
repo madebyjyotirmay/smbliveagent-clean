@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title description">
+  <title id="title">Salon Growth Agent architecture</title>
+  <desc id="description">Local-first architecture showing CRM ingestion, deterministic analysis, Gemini planning, dashboard approval, and private Cloud Run Telegram notifications.</desc>
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#17231c" flood-opacity="0.10"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#53645a"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1769aa"/>
+    </marker>
+    <style>
+      .title { font: 700 38px Inter, Arial, sans-serif; fill: #183127; }
+      .subtitle { font: 400 18px Inter, Arial, sans-serif; fill: #637169; }
+      .zone-title { font: 700 17px Inter, Arial, sans-serif; letter-spacing: 1.6px; }
+      .node-title { font: 700 18px Inter, Arial, sans-serif; fill: #20342a; }
+      .node-copy { font: 400 14px Inter, Arial, sans-serif; fill: #5d6c64; }
+      .edge-label { font: 600 13px Inter, Arial, sans-serif; fill: #53645a; }
+      .small { font: 600 12px Inter, Arial, sans-serif; fill: #637169; }
+      .node { filter: url(#shadow); }
+      .edge { fill: none; stroke: #53645a; stroke-width: 2.3; marker-end: url(#arrow); }
+      .edge-bi { fill: none; stroke: #1769aa; stroke-width: 2.3; marker-start: url(#arrow-blue); marker-end: url(#arrow-blue); }
+      .edge-dash { fill: none; stroke: #b0443c; stroke-width: 2.3; stroke-dasharray: 8 7; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1000" fill="#fbfaf6"/>
+  <text x="70" y="68" class="title">Salon Growth Agent — Local-first proactive architecture</text>
+  <text x="70" y="100" class="subtitle">Raw customer data stays local. Gemini receives sanitized evidence. Every campaign stops at owner review.</text>
+
+  <!-- Zones -->
+  <rect x="55" y="145" width="250" height="700" rx="22" fill="#f1efe8" stroke="#d8d3c6" stroke-width="2"/>
+  <text x="82" y="183" class="zone-title" fill="#70695c">BUSINESS DATA</text>
+
+  <rect x="335" y="145" width="870" height="700" rx="22" fill="#edf7ef" stroke="#9ac5a5" stroke-width="2.5"/>
+  <text x="365" y="183" class="zone-title" fill="#287047">LOCAL PRIVATE BOUNDARY</text>
+
+  <rect x="1235" y="145" width="310" height="420" rx="22" fill="#eef6fd" stroke="#90bce3" stroke-width="2.5"/>
+  <text x="1265" y="183" class="zone-title" fill="#1769aa">GOOGLE CLOUD</text>
+
+  <rect x="1235" y="595" width="310" height="250" rx="22" fill="#fff4e7" stroke="#efb875" stroke-width="2.5"/>
+  <text x="1265" y="633" class="zone-title" fill="#a65b12">OWNER CHANNELS</text>
+
+  <!-- Business data -->
+  <g class="node">
+    <rect x="82" y="225" width="196" height="116" rx="16" fill="#ffffff" stroke="#cfc9bb" stroke-width="2"/>
+    <text x="180" y="263" text-anchor="middle" class="node-title">Weekly CRM exports</text>
+    <text x="180" y="291" text-anchor="middle" class="node-copy">Customers CSV</text>
+    <text x="180" y="315" text-anchor="middle" class="node-copy">Appointments CSV</text>
+  </g>
+  <g class="node">
+    <rect x="82" y="395" width="196" height="116" rx="16" fill="#ffffff" stroke="#cfc9bb" stroke-width="2"/>
+    <text x="180" y="433" text-anchor="middle" class="node-title">Seasonal policy</text>
+    <text x="180" y="461" text-anchor="middle" class="node-copy">Event dates</text>
+    <text x="180" y="485" text-anchor="middle" class="node-copy">Services and themes</text>
+  </g>
+
+  <!-- Local nodes -->
+  <g class="node">
+    <rect x="375" y="225" width="220" height="116" rx="16" fill="#ffffff" stroke="#68a67a" stroke-width="2"/>
+    <text x="485" y="263" text-anchor="middle" class="node-title">Snapshot ingestion</text>
+    <text x="485" y="291" text-anchor="middle" class="node-copy">Validate • normalize</text>
+    <text x="485" y="315" text-anchor="middle" class="node-copy">Hash • deduplicate</text>
+  </g>
+  <g class="node">
+    <rect x="645" y="225" width="235" height="116" rx="16" fill="#ffffff" stroke="#68a67a" stroke-width="2"/>
+    <text x="762" y="263" text-anchor="middle" class="node-title">Opportunity analysis</text>
+    <text x="762" y="291" text-anchor="middle" class="node-copy">Cohorts • cadence • risk</text>
+    <text x="762" y="315" text-anchor="middle" class="node-copy">Planning value • seasonality</text>
+  </g>
+  <g class="node">
+    <ellipse cx="1042" cy="283" rx="120" ry="62" fill="#ffffff" stroke="#4f9365" stroke-width="2.5"/>
+    <text x="1042" y="270" text-anchor="middle" class="node-title">Shared SQLite</text>
+    <text x="1042" y="297" text-anchor="middle" class="node-copy">Runs • evidence • plans</text>
+    <text x="1042" y="319" text-anchor="middle" class="node-copy">Campaigns • decisions</text>
+  </g>
+
+  <g class="node">
+    <rect x="645" y="407" width="235" height="122" rx="16" fill="#ffffff" stroke="#68a67a" stroke-width="2"/>
+    <text x="762" y="445" text-anchor="middle" class="node-title">Planning orchestrator</text>
+    <text x="762" y="473" text-anchor="middle" class="node-copy">Runs Gemini investigation</text>
+    <text x="762" y="497" text-anchor="middle" class="node-copy">and campaign planning</text>
+  </g>
+  <g class="node">
+    <rect x="375" y="407" width="220" height="122" rx="16" fill="#ffffff" stroke="#68a67a" stroke-width="2"/>
+    <text x="485" y="445" text-anchor="middle" class="node-title">Privacy-safe tools</text>
+    <text x="485" y="473" text-anchor="middle" class="node-copy">Aggregated evidence</text>
+    <text x="485" y="497" text-anchor="middle" class="node-copy">No customer identity</text>
+  </g>
+  <g class="node">
+    <rect x="930" y="407" width="232" height="122" rx="16" fill="#ffffff" stroke="#68a67a" stroke-width="2"/>
+    <text x="1046" y="445" text-anchor="middle" class="node-title">Safety boundary</text>
+    <text x="1046" y="473" text-anchor="middle" class="node-copy">Structured contracts • critic</text>
+    <text x="1046" y="497" text-anchor="middle" class="node-copy">Deterministic guardrails</text>
+  </g>
+
+  <g class="node">
+    <rect x="375" y="617" width="220" height="122" rx="16" fill="#ffffff" stroke="#68a67a" stroke-width="2"/>
+    <text x="485" y="655" text-anchor="middle" class="node-title">Owner dashboard</text>
+    <text x="485" y="683" text-anchor="middle" class="node-copy">Growth pulse • evidence</text>
+    <text x="485" y="707" text-anchor="middle" class="node-copy">Approval queue</text>
+  </g>
+  <g class="node">
+    <rect x="645" y="617" width="235" height="122" rx="16" fill="#ffffff" stroke="#68a67a" stroke-width="2"/>
+    <text x="762" y="655" text-anchor="middle" class="node-title">Campaign proposals</text>
+    <text x="762" y="683" text-anchor="middle" class="node-copy">Create • edit • approve</text>
+    <text x="762" y="707" text-anchor="middle" class="node-copy">or reject</text>
+  </g>
+  <g class="node">
+    <rect x="930" y="617" width="232" height="122" rx="16" fill="#ffffff" stroke="#68a67a" stroke-width="2"/>
+    <text x="1046" y="655" text-anchor="middle" class="node-title">Telegram assistant</text>
+    <text x="1046" y="683" text-anchor="middle" class="node-copy">Outbound long polling</text>
+    <text x="1046" y="707" text-anchor="middle" class="node-copy">Evidence-led follow-ups</text>
+  </g>
+
+  <g class="node">
+    <rect x="645" y="770" width="235" height="52" rx="14" fill="#fff1ef" stroke="#c9594f" stroke-width="2"/>
+    <text x="762" y="802" text-anchor="middle" class="node-title" fill="#9e352d">No customer delivery</text>
+  </g>
+
+  <!-- Cloud -->
+  <g class="node">
+    <rect x="1270" y="225" width="240" height="122" rx="16" fill="#ffffff" stroke="#5d9fd4" stroke-width="2"/>
+    <text x="1390" y="263" text-anchor="middle" class="node-title">Vertex AI Gemini</text>
+    <text x="1390" y="291" text-anchor="middle" class="node-copy">Investigates • plans</text>
+    <text x="1390" y="315" text-anchor="middle" class="node-copy">Answers follow-up questions</text>
+  </g>
+  <g class="node">
+    <rect x="1270" y="405" width="240" height="122" rx="16" fill="#ffffff" stroke="#5d9fd4" stroke-width="2"/>
+    <text x="1390" y="443" text-anchor="middle" class="node-title">Private Cloud Run</text>
+    <text x="1390" y="471" text-anchor="middle" class="node-copy">IAM + HMAC verification</text>
+    <text x="1390" y="495" text-anchor="middle" class="node-copy">Aggregate notifier only</text>
+  </g>
+
+  <!-- Owner -->
+  <g class="node">
+    <rect x="1270" y="665" width="240" height="70" rx="16" fill="#ffffff" stroke="#dc9649" stroke-width="2"/>
+    <text x="1390" y="708" text-anchor="middle" class="node-title">Telegram Bot API</text>
+  </g>
+  <g class="node">
+    <rect x="1270" y="758" width="240" height="58" rx="16" fill="#ffffff" stroke="#dc9649" stroke-width="2"/>
+    <text x="1390" y="794" text-anchor="middle" class="node-title">Business owner</text>
+  </g>
+
+  <!-- Edges -->
+  <path class="edge" d="M278 283 H375"/>
+  <path class="edge" d="M278 453 C340 453 330 320 375 320"/>
+  <path class="edge" d="M595 283 H645"/>
+  <path class="edge" d="M880 283 H922"/>
+  <path class="edge" d="M1042 345 V383 C1042 395 1005 403 880 447"/>
+  <path class="edge" d="M645 468 H595"/>
+  <path class="edge-bi" d="M595 433 C830 350 1090 235 1270 273"/>
+  <text x="965" y="318" class="edge-label">sanitized evidence only</text>
+  <path class="edge" d="M1270 315 C1190 350 1140 390 1162 445"/>
+  <path class="edge" d="M930 468 H880"/>
+  <path class="edge" d="M762 529 V617"/>
+  <path class="edge" d="M930 498 C870 555 830 580 800 617"/>
+  <path class="edge-bi" d="M595 678 H645"/>
+  <path class="edge-bi" d="M1042 345 V617"/>
+  <path class="edge-bi" d="M1162 678 H1270"/>
+  <text x="1182" y="662" class="small">owner chat</text>
+  <path class="edge-bi" d="M1390 735 V758"/>
+  <path class="edge" d="M880 646 C1085 565 1110 466 1270 466"/>
+  <text x="1040" y="562" class="edge-label">IAM token + HMAC</text>
+  <path class="edge" d="M1390 527 V665"/>
+  <path class="edge-dash" d="M762 739 V770"/>
+
+  <!-- Footer -->
+  <rect x="55" y="885" width="1490" height="65" rx="16" fill="#183127"/>
+  <text x="800" y="913" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff">TRUST BOUNDARY</text>
+  <text x="800" y="938" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="15" fill="#dbe8df">Names, customer IDs, contact details, raw appointments, recipient lists, and SQLite never leave the local runtime.</text>
+</svg>

@@ -1,0 +1,22 @@
+I built a salon growth agent for a hackathon. I may have missed the submission deadline, but I came away with a question I wanted to keep working on:
+
+How would a salon owner actually use this between appointments?
+
+Watching projects like OpenClaw, Hermes Agent, and Instinct had got me interested in agents. Building one made me think much more about the person expected to operate it.
+
+For this prototype, the job was to look at customer history and bring the owner a few campaigns worth considering.
+
+I started with four questions:
+
+• What should it do?
+• How should it communicate?
+• What should it not execute on its own?
+• How should it interact with its user?
+
+Those led to fairly ordinary product choices: Telegram messages, campaign cards, a place to inspect the evidence, and a confirmation step before accepting a change.
+
+The harder work was making those familiar interactions behave reliably.
+
+I'm writing up the implementation and the things I had to reconsider along the way.
+
+Anatomy of an Agent: Agent for Humans · 1/6

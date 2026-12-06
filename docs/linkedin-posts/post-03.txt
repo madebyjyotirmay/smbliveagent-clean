@@ -1,0 +1,17 @@
+At one point, Telegram showed new campaign proposals while the dashboard's queue looked unchanged.
+
+The campaigns had been saved correctly. The browser refreshed the Gemini planning trace but hadn't reloaded the approval queue.
+
+A straightforward UI bug. From the owner's side, though, the agent was giving two different accounts of its work.
+
+I had chosen Telegram because receiving a message and asking a follow-up felt familiar. The dashboard was there for reviewing campaigns and their supporting evidence.
+
+That choice came with an obligation: both surfaces had to agree.
+
+The fix was to reload the persisted campaigns and related counters after each Gemini review. Both channels use the same SQLite state.
+
+The same principle applies when the owner asks why a campaign was proposed. The answer needs to use the evidence stored with that plan.
+
+Once an agent communicates in more than one place, keeping those places consistent becomes part of earning the user's trust.
+
+Anatomy of an Agent: Agent for Humans · 3/6

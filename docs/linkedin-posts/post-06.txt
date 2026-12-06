@@ -1,0 +1,17 @@
+A prefilled dashboard was a poor way to demonstrate an agent that was supposed to notice change.
+
+For the Salon Growth Agent demo, I used cumulative weekly CRM snapshots. The earlier weeks established customer history; Week 4 introduced new activity.
+
+The demo data contained 24 newly observed appointments, 12 new profiles, six reactivations, and nine customers still at risk.
+
+Those reactivations were already in the data. They weren't results produced by the agent's campaigns.
+
+The demonstration was about what happened next: process the snapshot, run the Gemini investigation, check the plan, and put three campaign proposals in front of the owner.
+
+The owner could then ask about a recommendation, examine the risk, and confirm a revision.
+
+That sequence was much closer to what I wanted to test: whether someone could understand what the agent had done and decide what to do with it.
+
+I still need real campaign outcomes to know whether its recommendations help the business. The prototype let me work through the earlier problem: making the recommendations inspectable and the decisions clear.
+
+Anatomy of an Agent: Agent for Humans · 6/6

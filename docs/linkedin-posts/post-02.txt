@@ -1,0 +1,17 @@
+“Grow my business” is a difficult job to give an agent. “Show me which customer relationships need attention this week” gives it somewhere to start.
+
+For Salon Growth Agent, I narrowed the output to at most three campaign proposals.
+
+Each needs to explain who it is for, why now, what the offer is, what could go wrong, and how the owner would judge the result.
+
+That changed the implementation.
+
+Python and SQL calculate visit frequency, return cadence, and customer groups from CRM exports. Gemini gets those facts and tools to investigate the opportunities.
+
+A customer who usually returns every few weeks needs different attention from someone who visited once. The agent has to inspect that context before proposing an action.
+
+I also had to handle a less exciting case: the same export being uploaded twice. Source hashes let the runtime recognise an unchanged snapshot and reuse the completed run.
+
+An owner should be able to repeat an upload without accidentally filling the queue with duplicate work.
+
+Anatomy of an Agent: Agent for Humans · 2/6

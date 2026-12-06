@@ -1,0 +1,19 @@
+In the first version of Salon Growth Agent, Python made most of the decisions. Gemini improved the wording.
+
+I wanted to explore what happened if the model could choose what to investigate.
+
+So I gave it tools to compare periods, inspect opportunities, check seasonal context, and review campaign history. It could follow the evidence before proposing a campaign.
+
+That raised a useful implementation question: which customer details did it actually need?
+
+Names and phone numbers didn't help it assess whether a group was overdue for a service. Those stayed local, along with raw appointment rows and recipient lists.
+
+The tools return aggregate facts and, where useful, temporary profile references with values grouped into bands.
+
+Each result gets an evidence ID. A proposed initiative must cite evidence, and the selected opportunity must have been inspected.
+
+This also gives the owner's “Why this campaign?” question something concrete to refer back to.
+
+I could expand the model's role while keeping targeting and offer rules in Python.
+
+Anatomy of an Agent: Agent for Humans · 4/6

@@ -1,0 +1,16 @@
+customer_id,appointment_date,service,amount
+C001,2026-04-02,Beard Trim,350
+C001,2026-04-20,Beard Trim,350
+C001,2026-05-08,Beard Trim,350
+C001,2026-05-26,Beard Trim,350
+C001,2026-06-13,Beard Trim,350
+C002,2026-02-10,Hair Colour,4200
+C002,2026-04-18,Hair Colour,4200
+C002,2026-06-25,Hair Colour,4200
+C003,2026-07-03,Haircut,700
+C004,2026-05-10,Facial,1800
+C004,2026-06-08,Facial,1800
+C004,2026-07-06,Facial,1800
+C004,2026-08-03,Facial,1800
+C005,2026-07-20,Hair Spa,1600
+C005,2026-08-15,Hair Spa,1600

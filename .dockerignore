@@ -1,0 +1,12 @@
+.git
+.venv
+__pycache__
+*.pyc
+data
+data-live
+.env
+.env.*
+*credentials*.json
+*service-account*.json
+submissions
+test_*.py

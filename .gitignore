@@ -1,0 +1,54 @@
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local runtime data and databases
+data/
+*.sqlite
+*.sqlite3
+*.db
+
+# Reproducible demo fixtures: commit only the four cumulative weekly CSV exports.
+demo-data/*
+!demo-data/week-on-week-growth-story/
+demo-data/week-on-week-growth-story/*
+!demo-data/week-on-week-growth-story/week-01-normal/
+!demo-data/week-on-week-growth-story/week-01-normal/*.csv
+!demo-data/week-on-week-growth-story/week-02-risk/
+!demo-data/week-on-week-growth-story/week-02-risk/*.csv
+!demo-data/week-on-week-growth-story/week-03-pre-demo/
+!demo-data/week-on-week-growth-story/week-03-pre-demo/*.csv
+!demo-data/week-on-week-growth-story/week-04-demo-day/
+!demo-data/week-on-week-growth-story/week-04-demo-day/*.csv
+
+# Local-only deterministic fixture generators.
+tools/build_demo_datasets.py
+tools/build_hackathon_demo_data.py
+
+# Local credentials and environment configuration
+.env
+.env.*
+!.env.example
+*credentials*.json
+*service-account*.json
+
+# Logs and generated artifacts
+*.log
+artifacts/
+coverage.xml
+.coverage
+htmlcov/
+
+# Editor and operating-system files
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Isolated Live runtime
+data-live/
