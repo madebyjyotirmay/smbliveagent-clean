@@ -1,5 +1,11 @@
 # SMB Live Agent
 
+## Demo
+
+https://github.com/user-attachments/assets/8418ce3d-709a-46c9-bbcf-19eab146c6a2
+
+[Open the demo video](https://github.com/madebyjyotirmay/smbliveagent-clean/issues/1#issue-6833512750)
+
 A voice-based personal growth assistant for busy small and medium salon owners, using Google Cloud Gemini Live API for conversation and the Growth Command Center for visible business changes.
 
 **Status: Live gateway, voice controls, transactional actions and dashboard events are implemented.** The real Google Cloud synthetic audio/tool smoke and 92 Python tests pass. Human accent/noise, microphone and complete voice-action evaluation remain open. See [implementation status and evidence](docs/live-api/implementation-status.md).
