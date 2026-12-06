@@ -24,7 +24,7 @@ from typing import Any
 from growth_agent.errors import PlanningError
 from growth_agent.model_io import response_json_object
 
-APP_DIR = Path(__file__).resolve().parent
+APP_DIR = Path(__file__).resolve().parents[1]
 STATIC_DIR = APP_DIR / "static"
 HOST, PORT = "127.0.0.1", 8787
 ALLOWED_CAMPAIGN_FIELDS = {"cohort", "objective", "offer", "channel", "message"}

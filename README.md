@@ -23,7 +23,7 @@ Open [the dashboard](http://127.0.0.1:8787/). Start voice with the floating micr
 
 The local voice launcher enables Gemini strategy reviews on request. Use **Run Gemini Review** or ask the agent to start a strategy review. Set `PROACTIVE_PLANNER_ENABLED=0` before launching to disable this capability. Enabling it does not run analysis or generate unsolicited voice suggestions.
 
-For dashboard-only startup, use `.venv/bin/python server.py`; Live is off by default. Configure `GOOGLE_CLOUD_PROJECT`, `LIVE_ENABLED`, `LIVE_GEMINI_MODEL` and `LIVE_GOOGLE_CLOUD_LOCATION` in the shell for manual startup. ADC must already have model access. Credentials never enter JavaScript or Git. The separate database is `data-live/`; override with `SMB_LIVE_DATA_DIR`.
+For dashboard-only startup, use `.venv/bin/python -m planning_files.server`; Live is off by default. Configure `GOOGLE_CLOUD_PROJECT`, `LIVE_ENABLED`, `LIVE_GEMINI_MODEL` and `LIVE_GOOGLE_CLOUD_LOCATION` in the shell for manual startup. ADC must already have model access. Credentials never enter JavaScript or Git. The separate database is `data-live/`; override with `SMB_LIVE_DATA_DIR`.
 
 The current synthetic demo evaluates 6 December 2026 and targets New Year on 1 January 2027 (26 days ahead). For the staged four-week presentation, follow the [Live demo runbook](docs/hackathon-demo-runbook.md). It uses a separate prepared runtime; the default database is only a quick-start sandbox.
 
@@ -38,6 +38,12 @@ The **Reset demo** button archives the current demo and restores Weeks 1–3 wit
 - [Submission artifacts](submissions/README.md)
 
 The server is a single-owner localhost prototype. Keep it on loopback. Telegram/notifier entry points are disabled. Customer delivery and cloud deployment are outside scope. Disable Live and restart to retain dashboard operation without a database rollback.
+
+## Planning files
+
+The [Planning files](planning_files/) folder groups the shared analysis server, Python tests, and inherited Cloud Run/Telegram code and documents. The current Live app remains in `live_agent/`.
+
+Run Python checks with `python -m unittest discover -s planning_files -v`. Container builds use `docker build -f planning_files/Dockerfile .`.
 
 ## Lineage
 

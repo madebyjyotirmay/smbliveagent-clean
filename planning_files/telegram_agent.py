@@ -12,7 +12,7 @@ from collections import deque
 from typing import Any
 
 import agent_runtime
-from campaign_assistant import answer_owner_question
+from planning_files.campaign_assistant import answer_owner_question
 
 
 class TelegramAPI:
@@ -310,5 +310,5 @@ def run() -> None:
 
 
 if __name__ == "__main__":
-    raise SystemExit("Telegram and notifier entry points are disabled in smbliveagent. Run python server.py.")
+    raise SystemExit("Telegram and notifier entry points are disabled in smbliveagent. Run python -m planning_files.server.")
     run()

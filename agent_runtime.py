@@ -257,7 +257,7 @@ def migrate(con: sqlite3.Connection) -> None:
 
 def persist_raw_data(con: sqlite3.Connection, run_id: int, customers_csv: str, appointments_csv: str) -> None:
     # Import helpers here to keep this runner usable as a standalone command.
-    from server import identity, parse_amount, parse_csv, parse_date, value
+    from planning_files.server import identity, parse_amount, parse_csv, parse_date, value
 
     for row in parse_csv(customers_csv, "customers"):
         key = identity(row)
@@ -752,7 +752,7 @@ def run_agent(
     customers_csv: str, appointments_csv: str, trigger: str = "manual", *, materialize_campaigns: bool = True,
 ) -> dict[str, Any]:
     """Observe, rank, draft a bounded portfolio, persist events, and wait for approval."""
-    from server import analyse, campaign_from_opportunity, gemini_draft
+    from planning_files.server import analyse, campaign_from_opportunity, gemini_draft
 
     con = connect()
     customer_hash, appointment_hash = digest(customers_csv), digest(appointments_csv)
@@ -1027,7 +1027,7 @@ def record_owner_decision(
     campaign_id: int, action: str, message: str | None = None, note: str | None = None,
     expected_updated_at: str | None = None, *, transaction=None,
 ) -> dict[str, Any]:
-    from server import validate_message_against_offer
+    from planning_files.server import validate_message_against_offer
 
     if action not in {"create", "approve", "reject", "edit"}:
         raise ValueError("Action must be create, approve, reject, or edit")

@@ -45,9 +45,9 @@ This is our proposed design. The [Google SDK tutorial](https://docs.cloud.google
 | Current location | Reuse | Required work |
 | --- | --- | --- |
 | `static/index.html`, `styles.css`, `app.js` | Command Center, campaign cards, evidence views and controls | Add compact microphone/session controls, current transcript and pending-action readback. Refetch state on committed events. |
-| `server.py:Handler` | Route behavior for latest dashboard, campaigns, plans and owner decisions | Port adapters to ASGI, retain validators, remove active notifier invocations and reject unexpected origins. |
+| `planning_files/server.py:Handler` | Route behavior for latest dashboard, campaigns, plans and owner decisions | Port adapters to ASGI, retain validators, remove active notifier invocations and reject unexpected origins. |
 | `agent_runtime.py` | `run_agent`, `dashboard_for_run`, `campaign_detail`, campaign policy and transactions | Centralize DB configuration, add run scoping, monotonic versions, atomic confirmation and idempotency receipts. |
-| `assistant_tools.py:OwnerAnalysisTools` | Sanitized owner read queries and tool declarations | Extract channel-independent tools, bind reads to the authenticated session/run and prevent implicit latest-run drift. |
+| `planning_files/assistant_tools.py:OwnerAnalysisTools` | Sanitized owner read queries and tool declarations | Extract channel-independent tools, bind reads to the authenticated session/run and prevent implicit latest-run drift. |
 | `growth_agent/tools/registry.py` | Bounded planning tools and privacy assertions | Wrap selected tools for Live sessions without sending raw customer rows. |
 | `growth_agent/runtime.py` and planner | Long-running investigation, critic and validation | Execute as a bounded background job, return job ID immediately, stream progress and final materialized campaign IDs. |
 | `propose_campaign_change`, `apply_campaign_change` | Supported premium/no-discount revision behavior | Wrap with owner/session binding and a monotonic campaign version. Broader offer/timing edits remain unsupported until implemented. |

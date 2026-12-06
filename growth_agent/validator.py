@@ -63,7 +63,7 @@ class PlanValidator:
         if plan.decision == PlanDecision.ASK_OWNER and not plan.owner_questions:
             add("missing_owner_question", "owner_questions", "ask_owner requires at least one question")
 
-        from server import validate_message_template
+        from planning_files.server import validate_message_template
 
         for index, initiative in enumerate(plan.initiatives):
             path = f"initiatives[{index}]"

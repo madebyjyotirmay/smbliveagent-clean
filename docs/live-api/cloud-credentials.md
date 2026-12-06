@@ -8,7 +8,7 @@ Reviewed 6 December 2026. Credential values, account names and project IDs are d
 Repository history and code confirm the prior application used the Google Gen AI SDK in Vertex AI mode with Application Default Credentials (ADC), rather than a Gemini API key:
 
 - The source README documents `gcloud auth application-default login`, `GOOGLE_CLOUD_PROJECT`, `GOOGLE_CLOUD_LOCATION` and the Vertex AI User role.
-- `campaign_assistant.py`, `server.py:gemini_draft` and `growth_agent/planner.py` explicitly create cloud clients with `vertexai=True`.
+- `planning_files/campaign_assistant.py`, `planning_files/server.py:gemini_draft` and `growth_agent/planner.py` explicitly create cloud clients with `vertexai=True`.
 - `growth_agent/config.py` defaults the separate text planner location to `global`.
 - Source commit `48eac08` introduced proactive Gemini planning. Commit `c30630d` added a separate Cloud Run notification service. Its service-account impersonation and notification secrets are not required for this Live API plan.
 - The maintained historical instructions prohibit committing credentials, project IDs and personal account details. Continue that boundary here.

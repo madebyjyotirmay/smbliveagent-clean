@@ -142,7 +142,7 @@ def receipt(aid:str, request:Request): return actions.status(request.state.ctx['
 
 @app.post('/api/gemini-draft')
 async def refine(request:Request):
-    from server import gemini_draft
+    from planning_files.server import gemini_draft
     data=await payload(request); ctx=request.state.ctx
     with runtime.connect() as con: row=context.campaign(con,ctx,int(data['campaign_id']))
     with runtime.connect() as con:

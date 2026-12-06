@@ -27,18 +27,18 @@ Delivery is best-effort. A Cloud Run, identity-token, or Telegram failure is wri
 
 ## Files changed
 
-- `server.py`
+- `planning_files/server.py`
   - Calls `notify_planning_update(result)` after `run_proactive_planning(...)` returns.
 - `agent_runtime.py`
   - Adds `notify_planning_update`.
   - Resolves the latest weekly snapshot and only the campaigns created by the returned planning result.
-- `cloud_notifier.py`
+- `planning_files/cloud_notifier.py`
   - Adds `_planning_message` for the combined message.
   - Adds `notify_planning_review` with event ID `planning-run-<plan_id>`.
   - Extracts `_send_notification` so weekly and planning notifications use the same IAM token, HMAC signature, Cloud Run endpoint, and review button.
-- `test_telegram_assistant.py`
+- `planning_files/test_telegram_assistant.py`
   - Covers both information sections and the plan-specific event ID.
-- `test_agent_workflow.py`
+- `planning_files/test_agent_workflow.py`
   - Covers planning endpoint-to-notifier wiring.
 
 ## Message contract
@@ -73,10 +73,10 @@ read -rs "CLOUD_RUN_NOTIFY_SECRET?Paste notifier shared secret: "
 echo
 export CLOUD_RUN_NOTIFY_SECRET
 
-.venv/bin/python server.py
+.venv/bin/python -m planning_files.server
 ```
 
-Do not paste or commit the shared secret. The Cloud Run caller must be able to impersonate the configured service account. See `docs/cloud-run-iam-handover-instructions.md` for IAM setup.
+Do not paste or commit the shared secret. The Cloud Run caller must be able to impersonate the configured service account. See `planning_files/docs/cloud-run-iam-handover-instructions.md` for IAM setup.
 
 ## Verification for the next session
 

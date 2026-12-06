@@ -1,6 +1,6 @@
 # Cloud Run notifier IAM handover
 
-The maintained IAM and local-caller procedure is in [Reproducible testing instructions](reproducible-testing-instructions.md#5-set-up-the-telegram-service-notifier).
+The maintained IAM and local-caller procedure is in [Reproducible testing instructions](../../docs/reproducible-testing-instructions.md#5-set-up-the-telegram-service-notifier).
 
 Required boundaries:
 

@@ -21,7 +21,7 @@ git clone <repository-url>
 cd <repository-directory>
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
-.venv/bin/python server.py
+.venv/bin/python -m planning_files.server
 ```
 
 1. Open http://127.0.0.1:8787.
@@ -101,7 +101,7 @@ export GOOGLE_CLOUD_PROJECT="YOUR_PROJECT_ID"
 export GOOGLE_CLOUD_LOCATION="global"
 export VERTEX_GEMINI_MODEL="gemini-3.5-flash" # optional; this is the default
 export GEMINI_THINKING_LEVEL="medium" # optional: minimal, low, medium, or high
-.venv/bin/python server.py
+.venv/bin/python -m planning_files.server
 ```
 
 The autonomous cycle asks Gemini 3.5 Flash to refine each selected campaign after deterministic opportunity ranking. You can also select **Refine with Gemini** on an individual draft. The server uses the Google Gen AI SDK in Vertex AI mode with application-default credentials. It sends aggregate opportunity facts and the rules-based draft—never uploaded customer rows, names, phone numbers, or emails.
@@ -137,7 +137,7 @@ export TELEGRAM_BOT_TOKEN="YOUR_BOT_TOKEN"
 export TELEGRAM_OWNER_CHAT_ID="YOUR_TELEGRAM_CHAT_ID"
 export GOOGLE_CLOUD_PROJECT="YOUR_PROJECT_ID"
 export GOOGLE_CLOUD_LOCATION="global"
-.venv/bin/python telegram_agent.py
+.venv/bin/python planning_files/telegram_agent.py
 ```
 
 Before using polling, ensure the bot has no webhook configured:
@@ -148,7 +148,7 @@ curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/deleteWebhook
 
 Owner commands are `/weekly`, `/review`, `/pending`, and `/help`. Other private text is sent to Gemini with an allow-listed set of privacy-safe read tools. Gemini decides whether to inspect the weekly snapshot, campaign facts, the latest growth plan, campaign-to-initiative context, recorded opportunity evidence, or critic and validation results. Follow-up evidence is read from the original persisted planning trace rather than regenerated. The assistant refuses questions containing likely phone numbers or email addresses and never receives raw customer records. If Gemini is unavailable, analytical questions return an availability notice instead of a local business answer.
 
-Cloud Run can send the weekly proactive notification while this local process receives responses. Deployment and security instructions are in [`docs/telegram-cloud-run.md`](docs/telegram-cloud-run.md).
+Cloud Run can send the weekly proactive notification while this local process receives responses. Deployment and security instructions are in [`planning_files/docs/telegram-cloud-run.md`](planning_files/docs/telegram-cloud-run.md).
 
 ## Two-stage approval queue API
 

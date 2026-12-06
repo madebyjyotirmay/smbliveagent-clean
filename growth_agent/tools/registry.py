@@ -187,7 +187,7 @@ class PlanningToolRegistry:
 
     @staticmethod
     def _offer(offer_type: str) -> dict[str, Any]:
-        from server import OFFER_POLICY
+        from planning_files.server import OFFER_POLICY
 
         policy = OFFER_POLICY.get(offer_type)
         return dict(policy) if policy else {}

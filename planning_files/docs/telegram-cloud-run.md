@@ -1,6 +1,6 @@
 # Telegram assistant and Cloud Run notifier
 
-The complete reproducible setup is documented in [Reproducible testing instructions](reproducible-testing-instructions.md).
+The complete reproducible setup is documented in [Reproducible testing instructions](../../docs/reproducible-testing-instructions.md).
 
 Runtime boundary:
 

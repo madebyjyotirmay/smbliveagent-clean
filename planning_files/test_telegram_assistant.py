@@ -9,14 +9,14 @@ from pathlib import Path
 from unittest import mock
 
 import agent_runtime
-from campaign_assistant import answer_owner_question
-from cloud_notifier import (
+from planning_files.campaign_assistant import answer_owner_question
+from planning_files.cloud_notifier import (
     _message,
     _planning_message,
     notify_planning_review,
     notify_weekly_snapshot,
 )
-from telegram_agent import OwnerTelegramAgent
+from planning_files.telegram_agent import OwnerTelegramAgent
 
 
 CUSTOMERS = """customer_id,name
@@ -224,7 +224,7 @@ class TelegramAssistantTests(unittest.TestCase):
         self.assertFalse(delivered)
 
     def test_cloud_notification_reports_missing_configuration_without_secrets(self):
-        from cloud_notifier import configuration_error
+        from planning_files.cloud_notifier import configuration_error
 
         with mock.patch.dict(os.environ, {"CLOUD_RUN_NOTIFY_URL": "https://notifier.example.run.app"}, clear=True):
             diagnostic = configuration_error()
@@ -242,7 +242,7 @@ class TelegramAssistantTests(unittest.TestCase):
         }
         result = {"weekly_snapshot": self.snapshot["weekly_snapshot"], "campaigns": []}
         with mock.patch.dict(os.environ, environment, clear=True), \
-             mock.patch("cloud_notifier.notify_weekly_snapshot", return_value=False):
+             mock.patch("planning_files.cloud_notifier.notify_weekly_snapshot", return_value=False):
             delivered = agent_runtime.notify_weekly_update(result)
 
         self.assertFalse(delivered)
@@ -289,8 +289,8 @@ class TelegramAssistantTests(unittest.TestCase):
         }
         campaign = {"id": 17, "objective": "Win back customers", "status": "suggested"}
         with mock.patch.dict(os.environ, environment, clear=True), \
-             mock.patch("cloud_notifier._identity_token", return_value="short-lived-token"), \
-             mock.patch("cloud_notifier.urllib.request.urlopen", return_value=response) as urlopen:
+             mock.patch("planning_files.cloud_notifier._identity_token", return_value="short-lived-token"), \
+             mock.patch("planning_files.cloud_notifier.urllib.request.urlopen", return_value=response) as urlopen:
             delivered = notify_planning_review(
                 self.snapshot["weekly_snapshot"], [campaign],
                 {"plan_id": 9, "summary": "One proposal is ready."},
@@ -314,8 +314,8 @@ class TelegramAssistantTests(unittest.TestCase):
             "CLOUD_RUN_CALLER_SERVICE_ACCOUNT": "caller@example.iam.gserviceaccount.com",
         }
         with mock.patch.dict(os.environ, environment, clear=True), \
-             mock.patch("cloud_notifier.subprocess.run", return_value=completed) as run, \
-             mock.patch("cloud_notifier.urllib.request.urlopen", return_value=response) as urlopen:
+             mock.patch("planning_files.cloud_notifier.subprocess.run", return_value=completed) as run, \
+             mock.patch("planning_files.cloud_notifier.urllib.request.urlopen", return_value=response) as urlopen:
             delivered = notify_weekly_snapshot(self.snapshot["weekly_snapshot"], self.snapshot["campaigns"])
 
         self.assertTrue(delivered)

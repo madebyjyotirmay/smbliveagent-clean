@@ -17,7 +17,7 @@ read -rs "CLOUD_RUN_NOTIFY_SECRET?Paste notifier shared secret: "
 echo
 export CLOUD_RUN_NOTIFY_SECRET
 
-python3 server.py
+python3 -m planning_files.server
 ```
 
 Keep this terminal open. The Cloud Run variables must be present here, because this process performs the notification after accepting a snapshot.
@@ -56,6 +56,6 @@ An identical upload is idempotent: the existing completed run is reused rather t
 
 ## Troubleshooting
 
-- `cannot reach dashboard API`: start `python3 server.py` in Step 1 and leave it running.
+- `cannot reach dashboard API`: start `python3 -m planning_files.server` in Step 1 and leave it running.
 - `notification.delivered` is `false`: the snapshot was still saved, but check the three `CLOUD_RUN_NOTIFY_*` variables in the server terminal and use the Cloud Run notification test in the setup guide.
 - `HTTP 400`: the CSV columns or data are invalid; the response includes the validation reason.

@@ -45,7 +45,7 @@ The Gemini planner is stateful only inside one capped planning run. Durable memo
 
 ## 3. Proposed Python package
 
-Keep `server.py` as the HTTP entry point during migration, but move new behavior behind a package boundary.
+Keep `planning_files/server.py` as the HTTP entry point during migration, but move new behavior behind a package boundary.
 
 ```text
 salon-growth-agent/
@@ -72,7 +72,7 @@ salon-growth-agent/
 │   │   └── campaign_history.py
 │   └── errors.py                 # typed failure categories
 ├── agent_runtime.py              # existing entry point; delegates incrementally
-├── server.py                     # existing HTTP API and message validator
+├── planning_files/server.py                     # existing HTTP API and message validator
 └── tests/
     ├── test_contracts.py
     ├── test_planner_loop.py

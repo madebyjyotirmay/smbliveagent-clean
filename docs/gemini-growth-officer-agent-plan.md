@@ -502,7 +502,7 @@ growth_agent/
   config.py                # shared environment/database/model config
 ```
 
-Existing entry points such as the dashboard server and `telegram_agent.py` should become thin adapters during migration rather than being rewritten all at once.
+Existing entry points such as the dashboard server and `planning_files/telegram_agent.py` should become thin adapters during migration rather than being rewritten all at once.
 
 ## Testing plan
 

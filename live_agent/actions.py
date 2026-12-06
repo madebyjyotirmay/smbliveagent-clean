@@ -20,7 +20,7 @@ def propose(sid, campaign_id, action, values=None):
             service=row['service_family'] or 'this service'
             after={'offer':f'Priority booking and a complimentary finishing touch for {service}', 'message':f'Hi {{{{first_name}}}}, plan your {service} visit with priority booking and a complimentary finishing touch. Reply to reserve a preferred time.'}
         if action=='edit':
-            from server import validate_message_against_offer
+            from planning_files.server import validate_message_against_offer
             after={'message':validate_message_against_offer((values or {}).get('message'),row['offer'])}
         summary=f"{action.title()} campaign #{campaign_id}, version {row['version']}. Audience: {row['eligible_count'] or 0}. Channel: {row['channel']}. Offer: {after.get('offer',row['offer'])}. Message: {after.get('message',row['message'])}. Approval does not send messages."
         aid=secrets.token_urlsafe(24)

@@ -18,7 +18,7 @@ class CampaignMaterializer:
         from agent_runtime import (
             CAMPAIGN_STALE_DAYS, campaign_audience, delivery_readiness, now, persist_recipients,
         )
-        from server import campaign_from_opportunity, validate_message_against_offer
+        from planning_files.server import campaign_from_opportunity, validate_message_against_offer
 
         con = sqlite3.connect(self.db_path)
         con.row_factory = sqlite3.Row

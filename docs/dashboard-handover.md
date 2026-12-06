@@ -35,14 +35,14 @@ The UI displays these as numbered steps with a human-readable stage label. Owner
 | `static/styles.css` | Responsive SaaS dashboard layout, design tokens, seasonal banner, numbered analysis bulletin. |
 | `static/app.js` | Command-center metrics, campaign eligibility explanation, bulletin stage labels. |
 | `agent_runtime.py` | Analysis-bulletin event allowlist and deterministic event ordering. |
-| `test_agent_workflow.py` | Test proving assistant/chat interactions do not enter the analysis bulletin. |
+| `planning_files/test_agent_workflow.py` | Test proving assistant/chat interactions do not enter the analysis bulletin. |
 
 ## Local run and verification
 
 From the project directory:
 
 ```bash
-python3 server.py
+python3 -m planning_files.server
 ```
 
 Open `http://127.0.0.1:8787/`.

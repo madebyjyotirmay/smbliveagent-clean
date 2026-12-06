@@ -8,7 +8,7 @@ from pathlib import Path
 from unittest import mock
 
 import agent_runtime
-from assistant_tools import OwnerAnalysisTools
+from planning_files.assistant_tools import OwnerAnalysisTools
 from growth_agent.config import PlanningConfig
 from growth_agent.contracts import (
     CritiqueReport, GrowthPlanDraft, Hypothesis, InitiativeDraft, Observation,

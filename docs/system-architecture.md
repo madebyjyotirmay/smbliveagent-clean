@@ -41,8 +41,8 @@ flowchart LR
 | Watched source | `data/inbox/customers.csv`, `data/inbox/appointments.csv` | Holds the latest complete snapshot used by scheduled and proactive runs. |
 | Agent runtime | `agent_runtime.py` | Orchestrates ingestion, idempotency, features, cohorts, opportunity ranking, campaign persistence, readiness, events, and inbox items. |
 | Cohort engine | `sql/cohort_engine.sql` | Calculates durable customer features and deterministic cohort assignments. |
-| Campaign policy | `server.py`, `growth_agent/eligibility.py`, `growth_agent/seasonal.py` | Normalizes service families, evaluates reason-coded eligibility, produces seasonal candidates, fixes offer envelopes, invokes Gemini, and validates model output. |
-| Local API | `server.py` | Serves the dashboard and exposes run, inbox, campaign, Gemini-refinement, and owner-decision endpoints. |
+| Campaign policy | `planning_files/server.py`, `growth_agent/eligibility.py`, `growth_agent/seasonal.py` | Normalizes service families, evaluates reason-coded eligibility, produces seasonal candidates, fixes offer envelopes, invokes Gemini, and validates model output. |
+| Local API | `planning_files/server.py` | Serves the dashboard and exposes run, inbox, campaign, Gemini-refinement, and owner-decision endpoints. |
 | Durable state | `data/salon_growth.sqlite3` | Stores runs, facts, snapshots, opportunities, campaigns, recipients, decisions, and events. |
 | Owner interface | `static/index.html`, `static/app.js`, `static/styles.css` | Displays the growth pulse, attention inbox, ranked opportunities, delivery blockers, and approval controls. |
 | Cadence | `ops/com.salon-growth-agent.plist.example` | Runs the same policy-versioned agent cycle on a local schedule. |

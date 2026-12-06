@@ -153,7 +153,7 @@ The local HMAC value must match the `notifier-shared-secret` secret version. Nev
 Start the dashboard in the configured terminal:
 
 ```bash
-.venv/bin/python server.py
+.venv/bin/python -m planning_files.server
 ```
 
 Open <http://127.0.0.1:8787>. Before Week 4 is processed, the dashboard should show the historical database with an empty approval queue.
@@ -170,7 +170,7 @@ export TELEGRAM_OWNER_CHAT_ID="<telegram-owner-chat-id>"
 read -rs "TELEGRAM_BOT_TOKEN?Paste BotFather token: "
 echo
 export TELEGRAM_BOT_TOKEN
-.venv/bin/python telegram_agent.py
+.venv/bin/python planning_files/telegram_agent.py
 ```
 
 Both processes must use the identical `SALON_GROWTH_DATA_DIR`; otherwise Telegram and the dashboard will show different campaign queues.

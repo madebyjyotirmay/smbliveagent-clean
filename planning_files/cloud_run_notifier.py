@@ -98,7 +98,7 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    raise SystemExit("Telegram and notifier entry points are disabled in smbliveagent. Run python server.py.")
+    raise SystemExit("Telegram and notifier entry points are disabled in smbliveagent. Run python -m planning_files.server.")
     port = int(os.environ.get("PORT", "8080"))
     print(f"Cloud Run notifier listening on container port {port}")
     ThreadingHTTPServer(("0.0.0.0", port), Handler).serve_forever()

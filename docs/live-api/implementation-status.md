@@ -4,7 +4,7 @@ Implemented 6 December 2026 in `smbliveagent`. The original plan remains a desig
 
 ## Delivered
 
-- One FastAPI/Uvicorn origin serves the dashboard, existing REST behavior and two independent WebSocket channels. `python server.py` starts dashboard-only mode by default. The legacy HTTP handler is retained for source compatibility, but is not started. Legacy notifier functions are disabled; Telegram/notifier script entry points exit without starting.
+- One FastAPI/Uvicorn origin serves the dashboard, existing REST behavior and two independent WebSocket channels. `python -m planning_files.server` starts dashboard-only mode by default. The legacy HTTP handler is retained for source compatibility, but is not started. Legacy notifier functions are disabled; Telegram/notifier script entry points exit without starting.
 - `live_agent/config.py` uses backend ADC, explicitly selected project/model/region and SDK `2.20.0`, API `v1beta1`. Credentials and identifiers stay outside source control. The database defaults to isolated `data-live/`; `SMB_LIVE_DATA_DIR` overrides it. The old source application's data environment variable is not inherited.
 - AudioWorklet captures and resamples mono PCM16 at 16 kHz. Bounded 24 kHz playback stops on interruption. End-session closes tracks, playback, WebSocket and cloud tasks. A fixed microphone bubble opens the session and transcript controls alongside dashboard evidence.
 - HTTP and WebSocket boundaries validate localhost Host, exact Origin, and an HttpOnly SameSite session cookie. No bearer credentials appear in URLs. This is local application session admission, not hosted owner login. Keep the server bound to loopback.
@@ -38,7 +38,7 @@ Restart voice after an error. The `analyse_change` Live tool explicitly advances
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 # Dashboard, voice disabled unless explicitly configured:
-.venv/bin/python server.py
+.venv/bin/python -m planning_files.server
 # Voice demo; reuses existing ADC and selected gcloud project without printing it:
 .venv/bin/python -m tools.run_live_local
 # Browser: http://127.0.0.1:8787/
@@ -46,7 +46,7 @@ python3 -m venv .venv
 .venv/bin/python -m tools.smoke_live --run
 # Tests (httpx is a test dependency):
 .venv/bin/pip install -r requirements-dev.txt
-.venv/bin/python -m unittest discover -v
+.venv/bin/python -m unittest discover -s planning_files -v
 node --test tests/live/audio.test.cjs
 ```
 

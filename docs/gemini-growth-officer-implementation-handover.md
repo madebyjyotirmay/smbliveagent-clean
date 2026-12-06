@@ -42,16 +42,16 @@ This is a medium architectural refactor, not a platform rewrite. The database, a
 
 | Concern | Current implementation | Current limitation | Target treatment |
 |---|---|---|---|
-| CRM analysis and persistence | `agent_runtime.py`, `server.py` | Large module owns schema, analysis flow, retrieval, actions, conversation, and notifications | Keep behavior, expose narrower repositories/services incrementally |
-| Telegram transport and owner controls | `telegram_agent.py` | Free text is routed to a conversational formatter; active campaign is in memory | Convert to a thin adapter calling `GrowthOfficerAgent` |
-| Conversational Gemini answer | `campaign_assistant.py` | Gemini sees a preassembled context and cannot choose tools; response is not fact-claim validated | Replace with canonical tool-calling agent |
-| Owner-facing read helpers | `assistant_tools.py` | Reads default to the latest state; tool methods are not explicitly scoped by owner and run | Reuse queries behind typed, run-scoped tools |
-| Weekly notification text | `cloud_notifier.py` | Static message renderer; notifier takes snapshot/campaign objects rather than an agent event | Agent composes verified proactive response for an explicit run |
-| Notification gateway | `cloud_run_notifier.py` | Correctly focuses on authenticated Telegram delivery | Keep as a transport-only gateway |
-| Dashboard API and UI | `server.py`, `static/` | Calls deterministic runtime directly; Gemini features are separate endpoints | Keep deterministic charts; use canonical agent only for explanations/actions that need it |
+| CRM analysis and persistence | `agent_runtime.py`, `planning_files/server.py` | Large module owns schema, analysis flow, retrieval, actions, conversation, and notifications | Keep behavior, expose narrower repositories/services incrementally |
+| Telegram transport and owner controls | `planning_files/telegram_agent.py` | Free text is routed to a conversational formatter; active campaign is in memory | Convert to a thin adapter calling `GrowthOfficerAgent` |
+| Conversational Gemini answer | `planning_files/campaign_assistant.py` | Gemini sees a preassembled context and cannot choose tools; response is not fact-claim validated | Replace with canonical tool-calling agent |
+| Owner-facing read helpers | `planning_files/assistant_tools.py` | Reads default to the latest state; tool methods are not explicitly scoped by owner and run | Reuse queries behind typed, run-scoped tools |
+| Weekly notification text | `planning_files/cloud_notifier.py` | Static message renderer; notifier takes snapshot/campaign objects rather than an agent event | Agent composes verified proactive response for an explicit run |
+| Notification gateway | `planning_files/cloud_run_notifier.py` | Correctly focuses on authenticated Telegram delivery | Keep as a transport-only gateway |
+| Dashboard API and UI | `planning_files/server.py`, `static/` | Calls deterministic runtime directly; Gemini features are separate endpoints | Keep deterministic charts; use canonical agent only for explanations/actions that need it |
 | Proactive Gemini planning | `growth_agent/orchestrator.py`, `planner.py`, `critic.py`, `tools/registry.py` | Separate domain workflow, not the owner conversation orchestrator | Reuse as an internal planning service/tool |
 | Planning privacy boundary | `growth_agent/tools/privacy.py`, planning tool registry | Already provides allow-listed, model-safe evidence | Reuse patterns and validation approach |
-| Tests | `test_agent_workflow.py`, `test_telegram_assistant.py`, `test_proactive_planning.py` | Strong deterministic coverage; no canonical agent contract or session tests | Preserve and extend |
+| Tests | `planning_files/test_agent_workflow.py`, `planning_files/test_telegram_assistant.py`, `planning_files/test_proactive_planning.py` | Strong deterministic coverage; no canonical agent contract or session tests | Preserve and extend |
 
 ### Important existing behavior to preserve
 
@@ -62,7 +62,7 @@ This is a medium architectural refactor, not a platform rewrite. The database, a
 - Campaign message edits are validated against policy.
 - `PlanningToolRegistry` uses allow-listed tools and privacy checking.
 - `PlanningOrchestrator` performs planning, critique, deterministic validation, and materialization.
-- `cloud_run_notifier.py` verifies authenticated, signed notification requests and deduplicates by event ID.
+- `planning_files/cloud_run_notifier.py` verifies authenticated, signed notification requests and deduplicates by event ID.
 
 ### Current problems the refactor must solve
 
@@ -325,7 +325,7 @@ Input:
 
 Output facts:
 
-- all privacy-safe campaign fields already exposed by `assistant_tools.py`;
+- all privacy-safe campaign fields already exposed by `planning_files/assistant_tools.py`;
 - rationale from the linked opportunity;
 - eligibility and suppression summaries;
 - exact status and timestamps;
@@ -558,7 +558,7 @@ Suggested statuses: `pending`, `composed`, `delivered`, `failed`, `suppressed`.
 
 ### Canonical configuration object
 
-Create one configuration loader used by `server.py`, `telegram_agent.py`, `agent_runtime.py`, and notification composition.
+Create one configuration loader used by `planning_files/server.py`, `planning_files/telegram_agent.py`, `agent_runtime.py`, and notification composition.
 
 Required fields:
 
@@ -659,7 +659,7 @@ Add a `config_fingerprint` helper based on normalized non-secret settings. The d
 - Render from typed tool results rather than broad context dictionaries.
 - Cover weekly change, review queue, campaign details, campaign risks, expected value explanation, unsupported question, and clarification.
 
-### `campaign_assistant.py` — compatibility wrapper, then retire
+### `planning_files/campaign_assistant.py` — compatibility wrapper, then retire
 
 First migration step:
 
@@ -667,16 +667,16 @@ First migration step:
 - Internally construct an `AgentRequest` and call the canonical agent.
 - Return the existing `{answer, source, tools}` shape as a compatibility response.
 
-After `telegram_agent.py` and any other callers migrate, delete or reduce this file to an import shim. Do not maintain a second system prompt or Gemini path.
+After `planning_files/telegram_agent.py` and any other callers migrate, delete or reduce this file to an import shim. Do not maintain a second system prompt or Gemini path.
 
-### `assistant_tools.py` — compatibility wrapper, then retire or narrow
+### `planning_files/assistant_tools.py` — compatibility wrapper, then retire or narrow
 
 - Move run-scoped queries into owner-tool services.
 - Keep deterministic text helpers only if used by fallback.
 - Remove implicit latest-run behavior from anything exposed to Gemini.
 - Preserve privacy field allow-lists.
 
-### `telegram_agent.py` — convert to adapter
+### `planning_files/telegram_agent.py` — convert to adapter
 
 - Keep `TelegramAPI`, owner authentication, long polling, callback handling, update idempotency, and button rendering.
 - Replace process-only campaign state with durable session resolution.
@@ -694,7 +694,7 @@ Important behavior:
 - If there is no active campaign, ask which campaign; do not use a dashboard selection.
 - Bot restart must restore Telegram context from `agent_sessions`.
 
-### `cloud_notifier.py` — change composition ownership
+### `planning_files/cloud_notifier.py` — change composition ownership
 
 - Keep identity-token creation, signing, and gateway call.
 - Replace `_message(snapshot, campaigns)` as the primary path with an agent request:
@@ -714,7 +714,7 @@ AgentRequest(
 - Use the explicit run’s campaigns, never a global latest queue.
 - Record composition and delivery separately if the delivery ledger is added.
 
-### `cloud_run_notifier.py` — minimal or no architecture change
+### `planning_files/cloud_run_notifier.py` — minimal or no architecture change
 
 - Continue to verify caller identity, signature, timestamp, owner chat, and event deduplication.
 - Do not put Gemini credentials or business database access into the Cloud Run gateway.
@@ -738,7 +738,7 @@ Later extraction:
 
 Avoid a large mechanical split before the new contracts have integration tests.
 
-### `server.py` — dashboard adapter
+### `planning_files/server.py` — dashboard adapter
 
 - Keep deterministic APIs for charts, campaign lists, inbox, planning traces, and campaign decisions.
 - Add an owner-agent endpoint only if the dashboard needs natural-language explanations:
@@ -1014,11 +1014,11 @@ Run from the repository root:
 
 At minimum, retain coverage from:
 
-- `test_agent_workflow.py`
-- `test_telegram_assistant.py`
-- `test_proactive_planning.py`
-- `test_eligibility.py`
-- `test_seasonal.py`
+- `planning_files/test_agent_workflow.py`
+- `planning_files/test_telegram_assistant.py`
+- `planning_files/test_proactive_planning.py`
+- `planning_files/test_eligibility.py`
+- `planning_files/test_seasonal.py`
 
 ## Implementation tickets and acceptance criteria
 

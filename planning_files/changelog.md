@@ -28,14 +28,14 @@ Files:
 
 - `docs/reproducible-testing-instructions.md`
 - `README.md`
-- `instructions.md`
-- `docs/cloud-run-setup-instructions.md`
-- `docs/cloud-run-iam-handover-instructions.md`
+- `planning_files/instructions.md`
+- `planning_files/docs/cloud-run-setup-instructions.md`
+- `planning_files/docs/cloud-run-iam-handover-instructions.md`
 - `docs/hackathon-demo-setup-instructions.md`
 - `docs/hackathon-demo-runbook.md`
-- `docs/telegram-cloud-run.md`
+- `planning_files/docs/telegram-cloud-run.md`
 - `docs/weekly-snapshot-upload.md`
-- `docs/combined-planning-telegram-notification-handover.md`
+- `planning_files/docs/combined-planning-telegram-notification-handover.md`
 
 Changes:
 
@@ -87,7 +87,7 @@ Files:
 
 - `growth_agent/prompts.py`
 - `growth_agent/planner.py`
-- `test_proactive_planning.py`
+- `planning_files/test_proactive_planning.py`
 
 Changes:
 
@@ -125,8 +125,8 @@ Files:
 - `growth_agent/contracts.py`
 - `growth_agent/planner.py`
 - `growth_agent/orchestrator.py`
-- `server.py`
-- `test_proactive_planning.py`
+- `planning_files/server.py`
+- `planning_files/test_proactive_planning.py`
 
 Changes:
 
@@ -135,7 +135,7 @@ Changes:
 - Added planning lifecycle logs with plan ID, snapshot ID, current stage, failure category, and sanitized exception.
 - Contract failures now identify missing and unexpected top-level fields in both terminal logs and the persisted/UI-safe error.
 - Logging deliberately excludes model text, thought parts, tool arguments, raw evidence, customer records, and credentials.
-- `server.py` now defaults to `INFO` logging and accepts `SALON_LOG_LEVEL`.
+- `planning_files/server.py` now defaults to `INFO` logging and accepts `SALON_LOG_LEVEL`.
 - Added a regression test confirming structural diagnostics do not log plan content.
 
 ### Current conclusion
@@ -161,12 +161,12 @@ Connected newly committed Gemini campaign plans to the existing outbound Telegra
 
 Files:
 
-- `server.py`
+- `planning_files/server.py`
 - `agent_runtime.py`
-- `cloud_notifier.py`
-- `test_agent_workflow.py`
-- `test_telegram_assistant.py`
-- `docs/combined-planning-telegram-notification-handover.md`
+- `planning_files/cloud_notifier.py`
+- `planning_files/test_agent_workflow.py`
+- `planning_files/test_telegram_assistant.py`
+- `planning_files/docs/combined-planning-telegram-notification-handover.md`
 
 Changes:
 
@@ -191,7 +191,7 @@ Changes:
 - Python compilation for the changed notifier, runtime, server, and test modules passed.
 - `git diff --check` passed.
 - The suite continued to emit existing SQLite `ResourceWarning` messages; no test failed.
-- Live Cloud Run and Telegram delivery still needs to be exercised; see `docs/combined-planning-telegram-notification-handover.md`.
+- Live Cloud Run and Telegram delivery still needs to be exercised; see `planning_files/docs/combined-planning-telegram-notification-handover.md`.
 - Real Gemini summary length and campaign display order remain explicit follow-up checks.
 
 ## 2026-08-31 — Explainable eligibility, seasonal demo story, and Telegram campaign revisions
@@ -207,9 +207,9 @@ Files:
 - `growth_agent/eligibility.py`
 - `agent_runtime.py`
 - `growth_agent/materializer.py`
-- `assistant_tools.py`
-- `test_eligibility.py`
-- `test_agent_workflow.py`
+- `planning_files/assistant_tools.py`
+- `planning_files/test_eligibility.py`
+- `planning_files/test_agent_workflow.py`
 
 Changes:
 
@@ -225,9 +225,9 @@ Changes:
 Files:
 
 - `growth_agent/seasonal.py`
-- `server.py`
+- `planning_files/server.py`
 - `agent_runtime.py`
-- `test_seasonal.py`
+- `planning_files/test_seasonal.py`
 
 Changes:
 
@@ -241,9 +241,9 @@ Changes:
 Files:
 
 - `agent_runtime.py`
-- `assistant_tools.py`
-- `telegram_agent.py`
-- `test_telegram_assistant.py`
+- `planning_files/assistant_tools.py`
+- `planning_files/telegram_agent.py`
+- `planning_files/test_telegram_assistant.py`
 
 Changes:
 
@@ -275,10 +275,10 @@ Changes:
 
 Files:
 
-- `server.py`
+- `planning_files/server.py`
 - `tools/upload_weekly_snapshot.py`
 - `docs/weekly-snapshot-upload.md`
-- `test_agent_workflow.py`
+- `planning_files/test_agent_workflow.py`
 
 Changes:
 
@@ -314,7 +314,7 @@ The repository was clean before implementation. Commit `48eac08` (`feat: add pro
 Files:
 
 - `agent_runtime.py`
-- `test_agent_workflow.py`
+- `planning_files/test_agent_workflow.py`
 
 Changes:
 
@@ -339,10 +339,10 @@ Files:
 - `agent_runtime.py`
 - `growth_agent/materializer.py`
 - `growth_agent/tools/registry.py`
-- `server.py`
+- `planning_files/server.py`
 - `static/app.js`
-- `test_agent_workflow.py`
-- `test_proactive_planning.py`
+- `planning_files/test_agent_workflow.py`
+- `planning_files/test_proactive_planning.py`
 
 Changes:
 
@@ -361,10 +361,10 @@ Changes:
 
 Files:
 
-- `assistant_tools.py`
-- `campaign_assistant.py`
-- `telegram_agent.py`
-- `test_telegram_assistant.py`
+- `planning_files/assistant_tools.py`
+- `planning_files/campaign_assistant.py`
+- `planning_files/telegram_agent.py`
+- `planning_files/test_telegram_assistant.py`
 
 Changes:
 
@@ -385,11 +385,11 @@ Changes:
 
 Files:
 
-- `cloud_notifier.py`
-- `cloud_run_notifier.py`
-- `Dockerfile`
+- `planning_files/cloud_notifier.py`
+- `planning_files/cloud_run_notifier.py`
+- `planning_files/Dockerfile`
 - `.dockerignore`
-- `docs/telegram-cloud-run.md`
+- `planning_files/docs/telegram-cloud-run.md`
 - `README.md`
 
 Changes:
@@ -404,7 +404,7 @@ Changes:
 
 ### Verification
 
-- `python3 -m py_compile agent_runtime.py assistant_tools.py campaign_assistant.py telegram_agent.py cloud_notifier.py cloud_run_notifier.py` completed successfully.
+- `python3 -m py_compile agent_runtime.py planning_files/assistant_tools.py planning_files/campaign_assistant.py planning_files/telegram_agent.py planning_files/cloud_notifier.py planning_files/cloud_run_notifier.py` completed successfully.
 - `python3 -m unittest -v` passed all 20 tests, including the temporary localhost campaign API.
 - `node --check static/app.js` completed successfully.
 - `git diff --check` reported no whitespace errors.
@@ -417,7 +417,7 @@ Changes:
 ### Known limitations and unverified integrations
 
 - Live Telegram delivery and polling were not exercised because the bot token was deliberately not read or embedded during automated tests.
-- The Cloud Run container was not deployed in this session; Google Cloud CLI is installed, but Docker is not available locally. Cloud Run source deployment can build the supplied Dockerfile remotely.
+- The Cloud Run container was not deployed in this session; Google Cloud CLI is installed, but Docker is not available locally. Cloud Run source deployment can build the supplied planning_files/Dockerfile remotely.
 - Live Vertex AI conversational answers require ADC, `GOOGLE_CLOUD_PROJECT`, and Vertex AI access. Automated tests cover the deterministic fallback and privacy boundary.
 - The first imported CRM file is a historical baseline, not a true one-week period. Reliable week-over-week revenue percentage begins after two non-baseline incremental imports.
 - Correct incremental appointment counts assume stable transaction identity in complete CRM exports. A materially altered transaction can appear as newly observed.
@@ -456,7 +456,7 @@ The current Python requirement file installs Google Gen AI SDK version `2.x` for
 #### 3. Start the dashboard without the proactive Gemini planner
 
 ```bash
-.venv/bin/python server.py
+.venv/bin/python -m planning_files.server
 ```
 
 Open `http://127.0.0.1:8787` in Chrome. This mode supports local CRM analysis, deterministic opportunity ranking, the owner campaign queue, and rules-based fallback drafts. The **Run new Gemini review** control requires the planner flag and Vertex configuration from step 4.
@@ -486,7 +486,7 @@ export GOOGLE_CLOUD_PROJECT="YOUR_PROJECT_ID"
 export GOOGLE_CLOUD_LOCATION="global"
 export VERTEX_GEMINI_MODEL="gemini-3.5-flash"
 export GEMINI_THINKING_LEVEL="medium"
-.venv/bin/python server.py
+.venv/bin/python -m planning_files.server
 ```
 
 `VERTEX_GEMINI_MODEL` and `GEMINI_THINKING_LEVEL` are optional because the values shown above are the current defaults. `PROACTIVE_PLANNER_ENABLED=1` and `GOOGLE_CLOUD_PROJECT` are required for the proactive Gemini review.
@@ -604,7 +604,7 @@ Files:
 
 - `growth_agent/repositories.py`
 - `growth_agent/runtime.py`
-- `server.py`
+- `planning_files/server.py`
 
 Changes:
 
@@ -658,7 +658,7 @@ Files:
 
 - `growth_agent/tools/registry.py`
 - `growth_agent/tools/privacy.py`
-- `test_proactive_planning.py`
+- `planning_files/test_proactive_planning.py`
 
 Behavior available to Gemini:
 
@@ -691,7 +691,7 @@ Safety behavior:
 Files:
 
 - `growth_agent/tools/registry.py`
-- `test_proactive_planning.py`
+- `planning_files/test_proactive_planning.py`
 
 Observed bug:
 

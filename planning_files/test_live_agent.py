@@ -410,7 +410,7 @@ class LiveTests(unittest.TestCase):
 
     def test_slow_cloud_draft_does_not_block_dashboard_or_voice_writes(self):
         import threading
-        import server
+        from planning_files import server
         self.stage_next_snapshot()
         entered=threading.Event(); release=threading.Event()
         original=server.gemini_draft
@@ -418,7 +418,7 @@ class LiveTests(unittest.TestCase):
             entered.set()
             if not release.wait(10): raise RuntimeError('Test draft was not released')
             return original(payload)
-        with patch.dict('os.environ',{},clear=True), patch('server.gemini_draft',side_effect=slow_draft), ThreadPoolExecutor(1) as pool:
+        with patch.dict('os.environ',{},clear=True), patch('planning_files.server.gemini_draft',side_effect=slow_draft), ThreadPoolExecutor(1) as pool:
             future=pool.submit(runtime.run_scheduled)
             try:
                 self.assertTrue(entered.wait(2))

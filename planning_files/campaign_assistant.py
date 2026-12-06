@@ -8,7 +8,7 @@ import re
 from typing import Any
 
 import agent_runtime
-from assistant_tools import OwnerAnalysisTools
+from planning_files.assistant_tools import OwnerAnalysisTools
 from growth_agent.model_io import response_text_parts
 
 
